@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هوية الدار البصرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--b:#1B3559;--t:#DCE5F0;--w:#fff;--ink:#1B3559;--mut:#5A6B85;--line:#D7DFEA}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--w);color:var(--ink);font:17px/1.75 "Tajawal","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+.blue{background:var(--b);color:#fff}
+.tint{background:var(--t)}
+nav.top{position:sticky;top:0;z-index:5;background:rgba(27,53,89,.96);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:10px}
+nav.top .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+nav.top .links{display:flex;gap:4px;flex-wrap:wrap}
+nav.top .links a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:500;min-height:40px;display:inline-flex;align-items:center}
+nav.top .links a:hover,nav.top .links a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+@media(max-width:860px){nav.top{position:static}}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
+@media(max-width:760px){.cover .wrap{grid-template-columns:minmax(0,1fr)}.cover img{justify-self:center}}
+.cover h1{font-size:clamp(40px,6vw,72px);line-height:1.05;font-weight:900;margin:0 0 12px}
+.cover p{font-size:20px;margin:0;opacity:.85;max-width:44ch}
+.cover .slogan{display:inline-block;margin-top:24px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 18px;font-weight:700}
+.cover img{width:min(320px,70vw);height:auto;border-radius:50%;box-shadow:0 0 0 10px rgba(255,255,255,.08),0 0 0 22px rgba(255,255,255,.04)}
+.num{font-size:15px;font-weight:700;opacity:.6;margin-bottom:6px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.lead{font-size:19px;max-width:62ch;margin:0 0 32px;color:var(--mut)}
+.blue .lead{color:rgba(255,255,255,.8)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.tile{border-radius:16px;padding:32px;display:grid;place-items:center;min-height:300px;position:relative}
+.tile .cap{position:absolute;bottom:14px;right:18px;font-size:14px;font-weight:700}
+.tile img{width:200px;height:200px;border-radius:50%}
+.rules{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;background:#fff}
+.rules .y,.rules .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff}
+.rules .y{background:var(--b)}.rules .n{background:#fff;color:var(--b);border:2px solid var(--b)}
+.sw{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+@media(max-width:760px){.sw{grid-template-columns:minmax(0,1fr)}}
+.chip{border-radius:16px;min-height:240px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.chip b{font-size:24px}.chip span{direction:ltr;text-align:right;font-weight:700;font-size:18px}.chip small{font-size:15px;opacity:.85}
+.split{display:flex;height:22px;border-radius:999px;overflow:hidden;margin-top:24px;max-width:600px}
+.split i{display:block}
+.legend{font-size:14px;color:var(--mut);margin-top:8px}
+.weights{display:grid;gap:4px;border-top:1px solid rgba(255,255,255,.2)}
+.weights .r{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.weights .r small{opacity:.75;font-size:15px}
+@media(max-width:640px){.weights .r{grid-template-columns:minmax(0,1fr)}}
+.alpha{font-size:clamp(22px,3vw,30px);font-weight:500;opacity:.9;margin-top:24px;line-height:1.6}
+.hl{display:grid;gap:14px}
+.hl .ex{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.hl .ex b{font-size:14px;color:var(--mut)}
+.hl .ex div{font-size:20px;font-weight:800}
+@media(max-width:600px){.hl .ex{grid-template-columns:minmax(0,1fr)}}
+.tpl{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:760px){.tpl{grid-template-columns:minmax(0,1fr)}}
+.tpl img{width:100%;height:auto;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:block}
+.tpl ol{margin:0;padding-inline-start:24px}
+.tpl li{margin-bottom:12px}
+.tpl h3{font-size:26px;margin:0 0 6px}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.spec span{border:1px solid currentColor;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;opacity:.85;direction:ltr}
+.open{background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.45);border-radius:12px;padding:14px 16px;margin-top:20px;font-size:15px}
+.tint .open{background:#fff;border-color:var(--b)}
+.mk{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:Tajawal,sans-serif}
+.post{aspect-ratio:4/5;background:linear-gradient(180deg,#e9edf3 0%,#e9edf3 45%,#1B3559 100%);color:#fff}
+.post .corner{position:absolute;top:5%;right:5%;width:9%;aspect-ratio:1;border-top:4px solid #B01E23;border-right:4px solid #B01E23}
+.post .pt{position:absolute;right:7%;left:7%;bottom:24%;font-weight:800;font-size:clamp(18px,2.4vw,26px);line-height:1.35;text-align:right}
+.post mark{background:#B01E23;color:#fff;padding:0 6px}
+.post .pl{position:absolute;bottom:5%;left:0;right:0;text-align:center}
+.post .pl img{width:16%;border-radius:50%;display:block;margin:0 auto 4px}
+.post .pl small{font-size:12px}
+.reels{aspect-ratio:9/16;max-width:300px;background:#000;color:#fff}
+.reels .rl{position:absolute;top:6%;right:7%;width:22%;border-radius:50%}
+.reels .loc{position:absolute;top:7%;left:7%;font-size:12px;line-height:1.4}
+.reels .rt{position:absolute;bottom:26%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.reels .rt span{background:#1B3559;color:#fff;font-weight:800;padding:2px 10px;font-size:15px}
+.reels .rt span+span{font-size:13px}
+footer{background:var(--b);color:rgba(255,255,255,.8);font-size:14px;padding-block:28px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+<a class="brand" href="#cover"><img src="../aldar-logo.png" alt="" width="32" height="32" style="border-radius:50%">هوية الدار</a>
+<div class="links"><a href="#logo">اللوقو</a><a href="#color">اللون</a><a href="#type">الخط</a><a href="#headlines">العناوين</a><a href="#post">قالب البوست</a><a href="#reels">قالب الريلز</a></div>
+</div></nav>
+<header class="band blue cover" id="cover"><div class="wrap">
+<div>
+<h1>هوية الدار البصرية</h1>
+<p>الدليل اللي بيمشي عليه كل تصميم بيطلع باسم الدار الإخباري: لون واحد، خط واحد، وقالبين.</p>
+<span class="slogan">القصة وما فيها</span>
+</div>
+<img src="../aldar-logo.png" alt="لوقو الدار" width="320" height="320">
+</div></header>
+<section class="band" id="logo"><div class="wrap">
+<div class="num">01</div>
+<h2>اللوقو</h2>
+<p class="lead">كلمة "الدار" بالأبيض داخل دائرة بأزرق الدار. هو أول إشي الناس بتعرفنا فيه، فبنحطه زي ما هو بالزبط.</p>
+<div class="two">
+<div class="tile tint"><img src="../aldar-logo.png" alt="اللوقو على خلفية فاتحة" width="200" height="200"><span class="cap">على خلفية فاتحة</span></div>
+<div class="tile" style="background:#0E1B2E;color:#fff"><img src="../aldar-logo.png" alt="اللوقو على خلفية غامقة" width="200" height="200" style="box-shadow:0 0 0 3px #fff"><span class="cap">على خلفية غامقة: بإطار أبيض</span></div>
+</div>
+<ul class="rules">
+<li><span class="y">✓</span>استخدم ملف اللوقو الأصلي بس، بدون إعادة رسم.</li>
+<li><span class="y">✓</span>خلّي مسافة حوالين اللوقو قد ربع عرضه على الأقل.</li>
+<li><span class="n">✕</span>لا تغير لونه، ولا تمطه، ولا تلفّه.</li>
+<li><span class="n">✕</span>لا تحطه على صورة مزحومة بدون ما تعتّم الخلفية تحته.</li>
+</ul>
+</div></section>
+<section class="band tint" id="color"><div class="wrap">
+<div class="num">02</div>
+<h2>لون واحد</h2>
+<p class="lead">هوية الدار مبنية على لون واحد مأخوذ من اللوقو، مع الأبيض. أي لون ثاني بيطلع برا الهوية.</p>
+<div class="sw">
+<div class="chip" style="background:#1B3559;color:#fff"><b>أزرق الدار</b><span>#1B3559</span><small>الخلفيات، الأشرطة، اسم المتحدث، الأزرار</small></div>
+<div class="chip" style="background:#fff;color:#1B3559;border:1px solid var(--line)"><b>أبيض</b><span>#FFFFFF</span><small>النص فوق الأزرق والخلفيات</small></div>
+<div class="chip" style="background:#DCE5F0;color:#1B3559;border:1px solid #C3D1E4"><b>درجة فاتحة</b><span>#DCE5F0</span><small>خلفيات خفيفة واقتباسات</small></div>
+</div>
+<div class="split" aria-hidden="true"><i style="flex:6;background:#1B3559"></i><i style="flex:3;background:#fff"></i><i style="flex:1;background:#DCE5F0"></i></div>
+<div class="legend">النسبة بأي تصميم تقريباً: أزرق 60%، أبيض 30%، الدرجة الفاتحة 10%.</div>
+<div class="open"><b>قرار مفتوح:</b> القالبين الحاليين فيهم لمسة حمرا (زاوية البوست، مربع الكلمة المهمة، أيقونة الموقع بالريلز). لازم نقرر: بتضل لمسة ثابتة بهالثلاث أماكن بس، ولا بتتحول لأزرق.</div>
+</div></section>
+<section class="band blue" id="type"><div class="wrap">
+<div class="num">03</div>
+<h2>خط واحد: تجوال</h2>
+<p class="lead">كل نص بيطلع من الدار مكتوب بخط Tajawal. ببلاش من Google Fonts، وموجود جوا Canva.</p>
+<div class="weights">
+<div class="r"><div style="font-size:clamp(34px,5vw,56px);font-weight:900;line-height:1.1">ارتفاع طفيف على درجات الحرارة</div><small>تجوال 900 / 800 · عنوان البوست والريلز</small></div>
+<div class="r"><div style="font-size:clamp(24px,3vw,32px);font-weight:700">النائب صالح العرموطي</div><small>تجوال 700 · اسم المتحدث</small></div>
+<div class="r"><div style="font-size:20px;font-weight:500">عضو مجلس النواب · الأردن · 28-11-2026</div><small>تجوال 500 · المنصب والمكان والتاريخ</small></div>
+<div class="r"><div style="font-size:17px;font-weight:400">النص والوصف تحت المنشورات، بخط عادي وبجمل قصيرة.</div><small>تجوال 400 · الوصف</small></div>
+</div>
+<div class="alpha">أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي · 0123456789</div>
+</div></section>
+<section class="band" id="headlines"><div class="wrap">
+<div class="num">04</div>
+<h2>كيف بنكتب العنوان</h2>
+<p class="lead">العنوان جزء من الهوية زي اللون والخط. هاي القواعد مأخوذة من أكثر منشوراتنا مشاهدة.</p>
+<div class="hl">
+<div class="ex"><b>الاسم أول</b><div>العرموطي للحكومة: ارفعوا أيديكم عن الضمان الاجتماعي</div></div>
+<div class="ex"><b>الاقتباس زي ما انقال</b><div>الظهراوي: "إذا بنقبل كنواب شكل الزيادة الحالي خلينا نروّح"</div></div>
+<div class="ex"><b>الحصري واضح</b><div>والد الشهيد جواد لـ"الدار": أنا وعيالي فداء الوطن</div></div>
+<div class="ex"><b>كلمة بتشد</b><div>لحظة / مشهد / أول تصريح ...</div></div>
+</div>
+<ul class="rules">
+<li><span class="y">✓</span>أقصى 12 كلمة للبوست، و8 كلمات للريلز.</li>
+<li><span class="y">✓</span>الهاشتاغات بالوصف، مش جوا العنوان.</li>
+<li><span class="n">✕</span>ولا عنوان بيطلع باسم ملف أو بملاحظة داخلية.</li>
+<li><span class="n">✕</span>بلاش كلمات مبهمة زي "شاهد" بدون ما نقول شو.</li>
+</ul>
+</div></section>
+<section class="band blue" id="post"><div class="wrap tpl">
+<div class="mk post" role="img" aria-label="قالب بوست الدار"><span class="corner"></span><div class="pt"><mark>ارتفاع طفيف</mark> على درجات الحرارة في الأردن الخميس</div><div class="pl"><img src="../aldar-logo.png" alt=""><small>القصة وما فيها</small></div></div>
+<div>
+<div class="num">05</div>
+<h3>قالب البوست</h3>
+<div class="spec"><span>4:5</span><span>1638 × 2048</span><span>Facebook · Instagram</span></div>
+<ol>
+<li><b>الصورة</b> بتعبّي القالب كامل، وتحتها تدرّج من الشفاف لأزرق الدار عشان الكتابة تنقرأ.</li>
+<li><b>الزاوية</b> فوق على اليمين، علامة ثابتة بكل بوست.</li>
+<li><b>العنوان</b> أبيض بخط تجوال عريض، على اليمين، 3 أسطر بالكثير.</li>
+<li><b>الكلمة المهمة</b>: كلمة أو كلمتين بس من العنوان على مربع ملوّن، زي "ارتفاع طفيف".</li>
+<li><b>اللوقو</b> أبيض تحت بالنص، وتحته الشعار "القصة وما فيها".</li>
+</ol>
+</div>
+</div></section>
+<section class="band tint" id="reels"><div class="wrap tpl">
+<div class="mk reels" role="img" aria-label="قالب ريلز الدار"><img class="rl" src="../aldar-logo.png" alt=""><div class="loc">📍 الأردن<br>28-11-2026</div><div class="rt"><span>اندلاع حريق هائل قرب</span><span>خط أنابيب نفطي</span></div></div>
+<div>
+<div class="num">06</div>
+<h3>قالب الريلز</h3>
+<div class="spec"><span>9:16</span><span>1080 × 1920</span><span>Reels · Shorts · TikTok</span></div>
+<ol>
+<li><b>اللوقو</b> "الدار" بالأبيض فوق على اليمين، مع السطر الصغير تحته.</li>
+<li><b>المكان والتاريخ</b> فوق على اليسار، بالشكل: الأردن · 28-11-2026، جنب أيقونة الموقع.</li>
+<li><b>العنوان</b> تحت بالنص على سطرين، بمربعات أزرق الدار وكتابة بيضاء. السطر الأول أعرض، والثاني أقصر.</li>
+<li><b>هامش الأمان</b>: العنوان فوق الثلث الأخير بشوي، عشان ما يغطيه وصف المنصة وأزرار اللايك.</li>
+</ol>
+</div>
+</div></section>
+<footer><div class="wrap">
+<span>الدار الإخباري · القصة وما فيها</span><span>دليل الهوية البصرية · تشرين الثاني 2026</span>
+</div></footer>
+</body>
+</html>
