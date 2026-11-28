@@ -5,349 +5,257 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amen Media</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: موقع إخباري ليلي عن السوشال ميديا، صريح وبالأرقام
-   IDEA: صفحة أولى لموقع أخبار تقني: شريط عاجل، قصة رئيسية، آخر المقالات، الأكثر مشاهدة
-   PICTURE: بطاقة زجاجية متوهجة فيها رسم المشاهدات اليومية مكان صورة القصة الرئيسية
-   COLOUR and TYPE: ليل كحلي، زجاج بأزرق الدار، توهج أزرق؛ تجوال 800 للعناوين
-   LAYOUT: شريط علوي، ماستهد، عاجل، قصة رئيسية، أرقام، مقالات + جانبي، الصفحات، القوالب أفقياً، فوتر */
-:root{color-scheme:dark;--bg:#7A0F1B;--panel:rgba(0,0,0,.18);--panel2:rgba(40,0,6,.45);--line:rgba(255,255,255,.18);--line2:rgba(255,255,255,.36);--ink:#FFFFFF;--mut:#F6D3D7;--brand:#9E1424;--az:#FFC9CF;--ice:#FFE6E9;--red:#fff}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0B121E);--paper:light-dark(#F5F1EA,#141D2C);--ink:light-dark(#0F1A2B,#F2F4F7);--mut:light-dark(#566173,#A3ADBB);--red:light-dark(#1B3559,#8FB0DD);--navy:#1B3559;--line:light-dark(#E3DED5,#26324A);--tint:light-dark(#DCE5F0,#16243A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
-body{margin:0;color:var(--ink);font:17px/1.75 "Tajawal","Segoe UI",Tahoma,sans-serif;overflow-x:clip;
- background:radial-gradient(900px 520px at 85% -120px,rgba(255,90,110,.45),transparent 70%) fixed,radial-gradient(700px 500px at 0% 40%,rgba(50,0,8,.45),transparent 70%) fixed,var(--bg)}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.glass{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(8px)}
-.topbar{border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
-.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:8px}
-.mast{position:sticky;top:0;z-index:10;background:rgba(110,12,24,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:12px}
-.logo{display:flex;align-items:center;gap:10px}
-.logo .b{width:42px;height:42px;border-radius:12px;background:linear-gradient(160deg,var(--az),var(--brand));display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 0 22px rgba(255,140,155,.55);direction:ltr}
-.logo .t{line-height:1.05}.logo .t b{font-size:24px;font-weight:800;display:block}.logo .t small{font-size:10px;letter-spacing:.2em;color:var(--mut);direction:ltr;display:block}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Tajawal","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+a{color:var(--red)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font-weight:800;font-size:24px;direction:ltr;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
+.logo b{background:#fff;color:#1B3559;padding:0 8px;border-radius:2px}
 nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{padding:8px 16px;border-radius:999px;font-weight:500;font-size:15px;color:var(--ice);min-height:40px;display:inline-flex;align-items:center;border:1px solid transparent}
-nav a:hover,nav a:focus-visible{border-color:var(--line2);outline:none}
-nav a.on{background:var(--panel);border-color:var(--line2);color:var(--ink);font-weight:700}
-@media(max-width:900px){.mast{position:static}}
-.ticker{border-bottom:1px solid var(--line);background:rgba(40,0,6,.35)}
-.ticker .wrap{display:flex;align-items:center;gap:16px;padding-block:10px;overflow:hidden}
-.badge{flex:none;background:#fff;color:var(--brand);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--az);box-shadow:0 0 8px var(--az);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.3}}
-.track{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track .row{display:flex;gap:48px;width:max-content;animation:tick 38s linear infinite;font-weight:500;font-size:15px}
-.track .row span::before{content:"«";color:var(--az);margin-inline-end:4px}
-@keyframes tick{to{transform:translateX(50%)}}
-.hero{padding-block:clamp(28px,5vw,56px);position:relative}
-.hero .hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
-@media(max-width:900px){.hero .hg{grid-template-columns:minmax(0,1fr)}}
-.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--ice);background:var(--panel)}
-.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ice)}
-.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.15;font-weight:800;margin:16px 0 12px;text-wrap:balance}
-.hero p.l{color:var(--mut);margin:0 0 18px;font-size:18px}
-.by{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);flex-wrap:wrap}
-.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(160deg,var(--az),var(--brand));display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
-.by b{color:var(--ink)}
-.cta{margin-top:22px;display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line2);border-radius:999px;padding:8px 8px 8px 20px;font-weight:700;background:var(--panel2);min-height:48px}
-.cta i{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;font-style:normal;font-weight:900}
-.cta:hover{border-color:var(--az)}
-.hcard{padding:18px 18px 10px;box-shadow:0 0 60px rgba(255,140,155,.25),inset 0 0 0 1px rgba(140,175,230,.08)}
-.hcard .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
-.hcard h2{font-size:18px;margin:0;line-height:1.4}
-.hcard .sub{font-size:13px;color:var(--mut)}
-.tabs{display:flex;gap:4px;background:var(--panel2);border-radius:999px;padding:3px;border:1px solid var(--line)}
-.tabs button{font:inherit;font-size:14px;font-weight:700;border:0;background:transparent;color:var(--ice);padding:6px 14px;min-height:36px;border-radius:999px;cursor:pointer}
-.tabs button[aria-selected=true]{background:#fff;color:var(--brand)}
-.tabs button:focus-visible{outline:2px solid var(--az);outline-offset:2px}
-.fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.tip{position:absolute;pointer-events:none;background:#fff;color:var(--brand);font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-115%);transition:opacity .12s}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
-.kpi{padding:18px}
-.kpi .v{font-size:clamp(24px,2.8vw,34px);font-weight:800;line-height:1.15;direction:ltr;text-align:right;white-space:nowrap}
-.kpi .l{font-size:14px;color:var(--mut)}
-@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.sec{padding-block:clamp(28px,4vw,56px)}
-.sh{display:flex;align-items:center;gap:10px;font-size:clamp(24px,2.6vw,32px);font-weight:800;margin:0 0 20px}
-.sh::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ice);box-shadow:0 0 10px var(--az)}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
-@media(max-width:980px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
-.card{overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--line2);transform:translateY(-2px)}
-.card .vis{height:150px;background:radial-gradient(260px 140px at 70% 20%,rgba(255,140,155,.35),transparent 70%),var(--panel2);border-bottom:1px solid var(--line);display:grid;place-items:center;position:relative;padding:16px}
-.card .vis .big{font-size:44px;font-weight:900;direction:ltr;text-shadow:0 0 24px rgba(255,140,155,.6)}
-.card .vis small{display:block;text-align:center;color:var(--ice);font-size:13px}
-.card .bd{padding:16px}
-.card .cat{font-size:13px;color:var(--az);font-weight:700}
-.card h3{font-size:20px;line-height:1.4;margin:4px 0 8px}
-.card p{margin:0;color:var(--mut);font-size:15px;line-height:1.65}
-.card .ft{font-size:13px;color:var(--mut);margin-top:12px}
-.mini{display:flex;align-items:flex-end;gap:6px;height:90px;width:100%;max-width:220px}
-.mini span{flex:1;background:var(--ice);border-radius:4px 4px 0 0;opacity:.85}
-.mini span.d{background:var(--line2)}
-aside .box{padding:18px;margin-bottom:16px}
-aside h3{margin:0 0 10px;font-size:20px}
-.mr{list-style:none;margin:0;padding:0}
-.mr li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55}
-.mr li:last-child{border:0}
-.mr b{color:var(--az);font-size:20px;font-weight:800}
-.mr small{display:block;color:var(--mut);font-size:13px;direction:rtl}
-.author{display:flex;gap:12px;align-items:center}
-.author .av{width:54px;height:54px;font-size:24px}
-.art{padding:clamp(20px,3vw,32px);margin-bottom:20px;max-width:none}
-.art .cat{font-size:14px;color:var(--az);font-weight:700}
-.art h2{font-size:clamp(24px,2.8vw,32px);line-height:1.3;margin:6px 0 14px;text-wrap:balance}
-.art h3{font-size:19px;margin:20px 0 6px}
-.art p,.art li{max-width:72ch}
-.art p{margin:0 0 14px}
-.art ul,.art ol{padding-inline-start:22px;margin:0 0 14px}
-.quote{background:rgba(255,140,155,.12);border:1px solid var(--line2);border-radius:12px;padding:14px 16px;font-weight:700;margin:0 0 14px;max-width:72ch}
-.rows{display:grid;gap:8px;margin:8px 0 16px;max-width:72ch}
-.rw{display:grid;grid-template-columns:10em minmax(0,1fr) 6em;gap:10px;align-items:center;font-size:15px}
-.rw .bar{height:12px;background:linear-gradient(270deg,var(--az),var(--ice));border-radius:0 6px 6px 0;box-shadow:0 0 12px rgba(255,140,155,.4)}
-.rw .bar.n{background:var(--line2);box-shadow:none}
-.rw .num{direction:ltr;text-align:left;font-weight:700;white-space:nowrap}
-@media(max-width:600px){.rw{grid-template-columns:7em minmax(0,1fr) 5em;font-size:14px}}
-.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+nav a{color:#fff;text-decoration:none;font-weight:500;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.12);outline:none}
+@media(max-width:900px){header.top{position:static}}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:0 0 8px;text-wrap:balance;font-weight:800}
+.hero .lede{color:var(--mut);margin:0 0 24px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:24px}
+.kpi{background:var(--bg);padding:16px}
+.kpi .v{font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap;direction:ltr;text-align:right}
+.kpi .l{font-size:14px;color:var(--mut);font-weight:500}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chart{background:var(--paper);border-radius:12px;padding:16px 16px 8px}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.chart h2{font-size:20px;margin:0;line-height:1.4}
+.chart .sub{font-size:14px;color:var(--mut);margin:0 0 8px}
+.tabs{display:flex;gap:4px;background:var(--bg);border-radius:6px;padding:4px}
+.tabs button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 14px;min-height:40px;border-radius:4px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--red);color:var(--bg)}
+.tabs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:14px;line-height:1.5;padding:6px 10px;border-radius:6px;white-space:nowrap;opacity:0;transform:translate(-50%,-110%);transition:opacity .12s}
+.src{font-size:13px;color:var(--mut);margin-top:8px}
+.posts{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
+@media(max-width:960px){.posts{grid-template-columns:minmax(0,1fr)}}
+article{border-top:3px solid var(--ink);padding-top:16px;margin-bottom:56px;max-width:70ch}
+article .meta{font-size:14px;color:var(--mut);font-weight:500}
+article h2{font-size:clamp(26px,3vw,34px);line-height:1.25;margin:4px 0 16px;text-wrap:balance}
+article h3{font-size:20px;margin:24px 0 8px}
+article p{margin:0 0 16px}
+article ul,article ol{padding-inline-start:22px;margin:0 0 16px}
+article li{margin-bottom:6px}
+.quote{background:var(--tint);border-radius:6px;padding:16px;font-weight:700;margin:0 0 16px}
+.rows{display:grid;gap:8px;margin:8px 0 16px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:15px}
+.row .bar{height:14px;background:var(--red);border-radius:0 4px 4px 0}
+.row .bar.n{background:var(--mut)}
+.row .num{direction:ltr;text-align:left;font-weight:700;white-space:nowrap}
+aside.side{position:sticky;top:88px;background:var(--paper);border-radius:12px;padding:24px}
+@media(max-width:960px){aside.side{position:static}}
+aside h3{margin:0 0 8px;font-size:20px}
+aside ol{padding-inline-start:20px;margin:0}
+aside li{margin-bottom:8px}
+aside a{color:var(--ink);text-decoration:none;font-weight:500}
+aside a:hover{color:var(--red)}
+.alt{background:var(--paper)}
+.sec-h{font-size:clamp(26px,3vw,34px);margin:0 0 4px;line-height:1.25}
+.sec-s{color:var(--mut);margin:0 0 16px}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:40px}
 @media(max-width:860px){.pages{grid-template-columns:minmax(0,1fr)}}
-.pc{padding:20px}
-.pc h3{margin:0;font-size:20px;display:flex;align-items:center;gap:10px}
-.pc h3 img{border-radius:50%;flex:none}
-.pc .big{font-size:36px;font-weight:800;direction:ltr;text-align:right;line-height:1.2;margin-top:10px;text-shadow:0 0 20px rgba(255,140,155,.45)}
-.pc dl{display:grid;grid-template-columns:auto auto;gap:6px 12px;margin:12px 0 0;font-size:15px}
+.pc{background:var(--bg);border-radius:12px;padding:20px;border:1px solid var(--line)}
+.pc h3{margin:0 0 4px;font-size:20px}
+.pc .big{font-size:32px;font-weight:800;direction:ltr;text-align:right;line-height:1.2}
+.pc dl{display:grid;grid-template-columns:auto auto;gap:4px 12px;margin:12px 0 0;font-size:15px}
 .pc dt{color:var(--mut)}.pc dd{margin:0;text-align:left;direction:ltr;font-weight:700;white-space:nowrap}
 .pc .note{font-size:14px;color:var(--mut);margin:12px 0 0}
-.tw{overflow-x:auto;margin-top:20px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:right;font-size:13px;color:var(--mut);font-weight:700;border-bottom:1px solid var(--line2);padding:10px}
-td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--bg)}
+th{text-align:right;font-size:14px;color:var(--mut);font-weight:700;border-bottom:2px solid var(--ink);padding:8px}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 td.n,th.n{text-align:left;direction:ltr;white-space:nowrap;font-weight:700}
-h3.tt{font-size:20px;margin:0;padding:16px 16px 0}
-.rail-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-.rail-h .sh{margin:0}
-.arrows{display:flex;gap:8px}
-.arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
-.arrows button:focus-visible{outline:2px solid var(--az)}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--line2) transparent}
-.slide{flex:0 0 260px;scroll-snap-align:start;padding:12px;display:flex;flex-direction:column;gap:10px}
-.slide .im{border-radius:12px;overflow:hidden;background:#000;height:330px;display:grid;place-items:center;position:relative}
-.slide .im img{width:100%;height:100%;object-fit:contain}
-.slide .pill{position:absolute;top:10px;right:10px;background:rgba(40,0,6,.75);border:1px solid var(--line2);border-radius:999px;padding:2px 10px;font-size:12px}
-.slide h4{margin:0;font-size:17px;line-height:1.4}
-.slide p{margin:0;font-size:14px;color:var(--mut);line-height:1.6}
-.sw{height:330px;border-radius:12px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;gap:2px}
-.sw b{font-size:20px}.sw span{direction:ltr;text-align:right;font-weight:700}
-.typo{height:330px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.idl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding:24px;transition:border-color .2s}.idl:hover{border-color:var(--line2)}.idl img{border-radius:50%;box-shadow:0 0 0 3px #fff}
+h3.tt{font-size:22px;margin:32px 0 12px}
+.about{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center;max-width:820px}
+.av{width:120px;height:120px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:48px;font-weight:800}
+@media(max-width:600px){.about{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7em minmax(0,1fr) 5em;font-size:14px}}
+.pch{display:flex;align-items:center;gap:10px}.pch img{border-radius:50%;flex:none}
+.idl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--paper);border-radius:12px;padding:24px;color:var(--ink);text-decoration:none;border:1px solid var(--line)}.idl:hover{border-color:var(--red)}.idl img{border-radius:50%}.idl .go{background:var(--red);color:var(--bg);font-weight:700;padding:10px 18px;border-radius:6px;white-space:nowrap}
 @media(max-width:700px){.idl{grid-template-columns:minmax(0,1fr)}}
-footer{border-top:1px solid var(--line);margin-top:24px;padding-block:32px;color:var(--mut);font-size:14px}
-footer .links{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}
-footer .links a{color:var(--ice)}
-.src{font-size:13px;color:var(--mut);margin-top:10px}
+footer{background:var(--navy);color:#cfd5de;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:500}.stack td:empty{display:none}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span>السبت 28 تشرين الثاني 2026 · عمّان</span><span>مدونة أمين رجوب عن السوشال ميديا</span></div></div>
-
-<header class="mast" id="home"><div class="wrap">
-  <a class="logo" href="#home" aria-label="Amen Media"><span class="b">A</span><span class="t"><b>أمين ميديا</b><small>AMEN MEDIA</small></span></a>
-  <nav aria-label="أقسام المدونة"><a class="on" href="#home">الرئيسية</a><a href="#latest">المقالات</a><a href="#pages">الصفحات</a><a href="identity/">الهوية البصرية ↗</a><a href="#about">عن أمين</a></nav>
+<header class="top"><div class="wrap">
+<a class="logo" href="#home"><b>amen</b> media</a>
+<nav aria-label="أقسام المدونة"><a href="#posts">المقالات</a><a href="#pages">الصفحات</a><a href="identity/">الهوية البصرية</a><a href="#about">عن أمين</a></nav>
 </div></header>
-
-<div class="ticker"><div class="wrap">
-  <span class="badge"><i></i>جديد</span>
-  <div class="track"><div class="row" id="tick"></div></div>
-</div></div>
-
-<section class="hero"><div class="wrap hg">
-  <div>
-    <span class="tag">أرقام الشهر · فيسبوك</span>
-    <h1>90 مليون مشاهدة و30 ألف متابع جديد على فيسبوك الدار في 28 يوم</h1>
-    <p class="l">شو بنشر، شو بنجح، وشو بفشل، بالأرقام الحقيقية من صفحات الدار الإخباري وجزيل و Media Code Academy.</p>
-    <div class="by"><span class="av">أ</span>بقلم <b>أمين رجوب</b> · 28 تشرين الثاني 2026 · قراءة 6 دقائق</div>
-    <a class="cta" href="#p1">اقرأ التحليل كامل <i>‹</i></a>
-  </div>
-  <div class="glass hcard">
-    <div class="hd">
-      <div><h2>المشاهدات اليومية</h2><div class="sub" id="sub"></div></div>
-      <div class="tabs" role="tablist" aria-label="اختر الصفحة">
-        <button role="tab" aria-selected="true" data-k="dar">الدار</button>
-        <button role="tab" aria-selected="false" data-k="jz">جزيل</button>
-      </div>
-    </div>
-    <div class="fig" id="fig"><svg id="s" role="img" aria-label="رسم المشاهدات اليومية من 31 أكتوبر إلى 27 نوفمبر"></svg><div class="tip" id="tip"></div></div>
-  </div>
+<section class="band hero" id="home"><div class="wrap">
+<h1>90 مليون مشاهدة و30 ألف متابع جديد على فيسبوك الدار في 28 يوم</h1>
+<p class="lede">مدونة أمين رجوب عن السوشال ميديا: شو بنشر، شو بنجح، وشو بفشل، بالأرقام الحقيقية من صفحات الفيسبوك اللي بديرها: الدار الإخباري، جزيل، و Media Code Academy.</p>
+<div class="kpis">
+<div class="kpi"><div class="v">90,510,970</div><div class="l">مشاهدة لمحتوى صفحة الدار</div></div>
+<div class="kpi"><div class="v">327,468</div><div class="l">متابع للدار، كانوا 296,642</div></div>
+<div class="kpi"><div class="v">5.6M</div><div class="l">تفاعل على منشورات الدار</div></div>
+<div class="kpi"><div class="v">626,661</div><div class="l">مشاهدة لصفحة جزيل</div></div>
 </div>
-<div class="wrap" style="margin-top:28px"><div class="kpis">
-  <div class="glass kpi"><div class="v">90,510,970</div><div class="l">مشاهدة لمحتوى صفحة الدار</div></div>
-  <div class="glass kpi"><div class="v">327,468</div><div class="l">متابع للدار، كانوا 296,642</div></div>
-  <div class="glass kpi"><div class="v">5.6M</div><div class="l">تفاعل على منشورات الدار</div></div>
-  <div class="glass kpi"><div class="v">626,661</div><div class="l">مشاهدة لصفحة جزيل</div></div>
+<div class="chart">
+<div class="chead">
+<div><h2>المشاهدات اليومية على فيسبوك</h2><p class="sub" id="sub"></p></div>
+<div class="tabs" role="tablist" aria-label="اختر الصفحة">
+<button role="tab" aria-selected="true" data-k="dar" id="t-dar">الدار</button>
+<button role="tab" aria-selected="false" data-k="jz" id="t-jz">جزيل</button>
 </div>
-<p class="src">الفترة: 31 أكتوبر – 27 نوفمبر 2026. المصدر: Facebook Insights عن طريق Supermetrics.</p></div>
-</section>
-
-<section class="sec" id="latest"><div class="wrap grid2">
+</div>
+<div class="fig" id="fig"><svg id="s" role="img" aria-label="رسم أعمدة للمشاهدات اليومية من 31 أكتوبر إلى 27 نوفمبر"></svg><div class="tip" id="tip"></div></div>
+</div>
+<p class="src">الفترة: 31 أكتوبر – 27 نوفمبر 2026. المصدر: Facebook Insights عن طريق Supermetrics.</p>
+</div></section>
+<section class="band" id="posts" style="padding-top:8px"><div class="wrap posts">
 <div>
-  <h2 class="sh">آخر المقالات</h2>
-  <div class="cards">
-    <a class="glass card" href="#p1"><div class="vis"><div><div class="big">90.5M</div><small>مشاهدة بـ 28 يوم</small></div></div><div class="bd"><div class="cat">أرقام الشهر · تحليل</div><h3>28 يوم على فيسبوك: 90 مليون مشاهدة و30 ألف متابع جديد</h3><p>الأحداث الكبيرة بتجيب القفزات، بس الأيام العادية هي اللي بتحدد المعدل.</p><div class="ft">أمين رجوب · 28 نوفمبر</div></div></a>
-    <a class="glass card" href="#p2"><div class="vis"><div class="mini" aria-hidden="true"><span style="height:100%"></span><span class="d" style="height:32%"></span><span class="d" style="height:24%"></span></div></div><div class="bd"><div class="cat">فيديو ضد صورة · تحليل</div><h3>الفيديو بيجيب 3 أضعاف الصورة، وإحنا بننزل صور أكثر</h3><p>32,583 مشاهدة للفيديو العادي مقابل 10,299 للصورة.</p><div class="ft">أمين رجوب · 28 نوفمبر</div></div></a>
-    <a class="glass card" href="#p3"><div class="vis"><div><div class="big">753</div><small>مشاركة لأكثر منشور</small></div></div><div class="bd"><div class="cat">التفاعل · تحليل</div><h3>شو اللي بيخلي الناس تعمل مشاركة؟</h3><p>فخر أردني، معلومة بتأثر على حياة الناس، ومصاري بجيبة المواطن.</p><div class="ft">أمين رجوب · 28 نوفمبر</div></div></a>
-    <a class="glass card" href="#p4"><div class="vis"><div><div class="big">6</div><small>منشورات بس على جزيل</small></div></div><div class="bd"><div class="cat">الصفحات · غلطة وتعلمت منها</div><h3>جزيل و Media Code: صفحات بتستنى حدا يحركها</h3><p>الجمهور موجود والقصص بتشتغل. اللي ناقص هو الانتظام.</p><div class="ft">أمين رجوب · 28 نوفمبر</div></div></a>
-  </div>
+<article id="p1">
+<div class="meta">28 نوفمبر 2026 · أرقام الشهر</div>
+<h2>28 يوم على فيسبوك: 90 مليون مشاهدة و30 ألف متابع جديد</h2>
+<p>من 31 أكتوبر لـ 27 نوفمبر، محتوى صفحة الدار انشاف 90.5 مليون مرة، يعني بالمعدل 3.2 مليون مشاهدة كل يوم. المتابعين زادوا 30,826، من 296,642 لـ 327,468. وزار الصفحة 354 ألف مرة.</p>
+<p>أعلى يومين كانوا 5 نوفمبر (8.5 مليون) يوم استشهاد رجل الأمن بعمّان، و15 نوفمبر (7.3 مليون) يوم حكم محكمة أمن الدولة بقضية كنيسة حمود. يعني الأخبار المحلية الكبيرة هي اللي بتعمل القفزات.</p>
+<p>بس لازم أكون صريح: معدل آخر 14 يوم (2.7 مليون باليوم) أقل من أول 14 يوم (3.7 مليون). أقل يوم كان 21 نوفمبر بـ 1 مليون مشاهدة بس.</p>
+<div class="quote">الأحداث الكبيرة بتجيب القفزات، بس الأيام العادية هي اللي بتحدد المعدل. وهون لازم أشتغل.</div>
+</article>
+<article id="p2">
+<div class="meta">28 نوفمبر 2026 · تحليل</div>
+<h2>الفيديو بيجيب 3 أضعاف الصورة، وإحنا بننزل صور أكثر</h2>
+<p>من 1000 منشور سحبتهم من صفحة الدار، 669 كانوا صور و279 فيديو بس. لما قارنت المنشور العادي (الوسيط) بكل نوع:</p>
+<div class="rows" id="types"></div>
+<p>الفيديو العادي بيجيب 32,583 مشاهدة، والصورة العادية 10,299. يعني الفيديو بيجيب 3 أضعاف تقريباً، ومع هيك الصور أكثر من ضعف عدد الفيديوهات.</p>
+<h3>شو رح أعمل</h3>
+<ul>
+<li>أي خبر فيه مقطع، ينزل فيديو مش صورة مع نص.</li>
+<li>الصور تضل للأخبار السريعة اللي ما إلها فيديو أبداً.</li>
+<li>أقيس النسبة كل أسبوع، والهدف إنه الفيديو يصير نص المنشورات على الأقل.</li>
+</ul>
+</article>
+<article id="p3">
+<div class="meta">28 نوفمبر 2026 · تحليل</div>
+<h2>شو اللي بيخلي الناس تعمل مشاركة؟</h2>
+<p>المشاهدة سهلة، بس المشاركة معناها إنه الشخص حط اسمه على الخبر. هاي أكثر 4 منشورات انعملها مشاركة:</p>
+<div class="rows" id="shares"></div>
+<p>في 3 أشياء مشتركة بينهم: <strong>فخر أردني</strong> (الأهازيج بميشيغان، والبطل العنانزة)، <strong>معلومة بتأثر على حياة الناس</strong> (خدمة العلم)، و<strong>مصاري بجيبة المواطن</strong> (زيادة الـ 50 دينار).</p>
+<h3>وجلسات مجلس النواب؟</h3>
+<p>منشورات النواب (59 منشور) الوسيط إلها 13,896 مشاهدة، يعني نفس معدل الصفحة تقريباً. بس اللي طار فعلاً كان فيه صدام: "أجواء مشحونة بين الطراونة والصقور" (410 آلاف)، و"جدل تحت القبة" (390 ألف، و1,753 تعليق).</p>
+<div class="quote">بالجلسات، ما بنزّل الكلمة كاملة. بنقص اللحظة اللي فيها توتر أو رقم بيهم الناس.</div>
+</article>
+<article id="p4">
+<div class="meta">28 نوفمبر 2026 · غلطة وتعلمت منها</div>
+<h2>جزيل و Media Code: صفحات بتستنى حدا يحركها</h2>
+<h3>جزيل</h3>
+<p>جزيل عندها 178,917 متابع، بس نزلنا عليها 6 منشورات بس بالـ 28 يوم. لما نزلت حلقة "نجا من لدغة الأفعى.. لكن شربة ماء أنهت حياته بعد شهر!" جابت 117 ألف مشاهدة، وقصة النيوزيلندية بالبترا جابت 55 ألف.</p>
+<p>المشكلة إنه بعد هيك ما نزل إشي تقريباً، فمعدل المشاهدات اليومي نزل من 36 ألف بأول أسبوعين لـ 8,752 بآخر أسبوعين.</p>
+<div class="quote">الجمهور موجود والقصص بتشتغل. اللي ناقص هو الانتظام.</div>
+<h3>Media Code Academy</h3>
+<p>الصفحة عندها 3,371 متابع، وبالـ 28 يوم كلهم جابت 44 مشاهدة بس، وخسرت متابعين اثنين. يعني الصفحة واقفة.</p>
+<h3>الخطة</h3>
+<ul>
+<li>جزيل: 3 مقاطع قصيرة بالأسبوع من كل حلقة، مش منشور واحد وخلص.</li>
+<li>Media Code: يا منرجعها بخطة محتوى واضحة، يا بنوقفها رسمياً وبنركز على الصفحات الحية.</li>
+</ul>
+</article>
 </div>
-<aside>
-  <div class="glass box"><h3>الأكثر مشاهدة</h3><ol class="mr" id="mr"></ol></div>
-  <div class="glass box" id="about"><h3>الكاتب</h3><div class="author"><span class="av">أ</span><div><b>أمين رجوب</b><div style="font-size:14px;color:var(--mut)">مسؤول سوشال ميديا بالدار الإخباري وجزيل</div></div></div><p style="font-size:15px;color:var(--mut);margin:12px 0 0">بكتب هون عن اللي بتعلمه كل يوم من الأرقام: شو بيشتغل، شو ما بيشتغل، وكيف بطوّر حالي خطوة خطوة.</p></div>
+<aside class="side" aria-label="فهرس المقالات">
+<h3>المقالات</h3>
+<ol>
+<li><a href="#p1">90 مليون مشاهدة بـ 28 يوم</a></li>
+<li><a href="#p2">الفيديو ضد الصورة</a></li>
+<li><a href="#p3">ليش الناس بتشارك؟</a></li>
+<li><a href="#p4">جزيل و Media Code</a></li>
+</ol>
 </aside>
 </div></section>
-
-<section class="sec" style="padding-top:0"><div class="wrap">
-  <article class="glass art" id="p1">
-    <div class="cat">أرقام الشهر · 28 نوفمبر 2026</div>
-    <h2>28 يوم على فيسبوك: 90 مليون مشاهدة و30 ألف متابع جديد</h2>
-    <p>من 31 أكتوبر لـ 27 نوفمبر، محتوى صفحة الدار انشاف 90.5 مليون مرة، يعني بالمعدل 3.2 مليون مشاهدة كل يوم. المتابعين زادوا 30,826، من 296,642 لـ 327,468. وزار الصفحة 354 ألف مرة.</p>
-    <p>أعلى يومين كانوا 5 نوفمبر (8.5 مليون) يوم استشهاد رجل الأمن بعمّان، و15 نوفمبر (7.3 مليون) يوم حكم محكمة أمن الدولة بقضية كنيسة حمود. يعني الأخبار المحلية الكبيرة هي اللي بتعمل القفزات.</p>
-    <p>بس لازم أكون صريح: معدل آخر 14 يوم (2.7 مليون باليوم) أقل من أول 14 يوم (3.7 مليون). أقل يوم كان 21 نوفمبر بـ 1 مليون مشاهدة بس.</p>
-    <div class="quote">الأحداث الكبيرة بتجيب القفزات، بس الأيام العادية هي اللي بتحدد المعدل. وهون لازم أشتغل.</div>
-  </article>
-
-  <article class="glass art" id="p2">
-    <div class="cat">فيديو ضد صورة · 28 نوفمبر 2026</div>
-    <h2>الفيديو بيجيب 3 أضعاف الصورة، وإحنا بننزل صور أكثر</h2>
-    <p>من 1000 منشور سحبتهم من صفحة الدار، 669 كانوا صور و279 فيديو بس. لما قارنت المنشور العادي (الوسيط) بكل نوع:</p>
-    <div class="rows" id="types"></div>
-    <p>الفيديو العادي بيجيب 32,583 مشاهدة، والصورة العادية 10,299. يعني الفيديو بيجيب 3 أضعاف تقريباً، ومع هيك الصور أكثر من ضعف عدد الفيديوهات.</p>
-    <h3>شو رح أعمل</h3>
-    <ul>
-      <li>أي خبر فيه مقطع، ينزل فيديو مش صورة مع نص.</li>
-      <li>الصور تضل للأخبار السريعة اللي ما إلها فيديو أبداً.</li>
-      <li>أقيس النسبة كل أسبوع، والهدف إنه الفيديو يصير نص المنشورات على الأقل.</li>
-    </ul>
-  </article>
-
-  <article class="glass art" id="p3">
-    <div class="cat">التفاعل · 28 نوفمبر 2026</div>
-    <h2>شو اللي بيخلي الناس تعمل مشاركة؟</h2>
-    <p>المشاهدة سهلة، بس المشاركة معناها إنه الشخص حط اسمه على الخبر. هاي أكثر 4 منشورات انعملها مشاركة:</p>
-    <div class="rows" id="shares"></div>
-    <p>في 3 أشياء مشتركة بينهم: <strong>فخر أردني</strong> (الأهازيج بميشيغان، والبطل العنانزة)، <strong>معلومة بتأثر على حياة الناس</strong> (خدمة العلم)، و<strong>مصاري بجيبة المواطن</strong> (زيادة الـ 50 دينار).</p>
-    <h3>وجلسات مجلس النواب؟</h3>
-    <p>منشورات النواب (59 منشور) الوسيط إلها 13,896 مشاهدة، يعني نفس معدل الصفحة تقريباً. بس اللي طار فعلاً كان فيه صدام: "أجواء مشحونة بين الطراونة والصقور" (410 آلاف)، و"جدل تحت القبة" (390 ألف، و1,753 تعليق).</p>
-    <div class="quote">بالجلسات، ما بنزّل الكلمة كاملة. بنقص اللحظة اللي فيها توتر أو رقم بيهم الناس.</div>
-  </article>
-
-  <article class="glass art" id="p4">
-    <div class="cat">الصفحات · 28 نوفمبر 2026</div>
-    <h2>جزيل و Media Code: صفحات بتستنى حدا يحركها</h2>
-    <h3>جزيل</h3>
-    <p>جزيل عندها 178,917 متابع، بس نزلنا عليها 6 منشورات بس بالـ 28 يوم. لما نزلت حلقة "نجا من لدغة الأفعى.. لكن شربة ماء أنهت حياته بعد شهر!" جابت 117 ألف مشاهدة، وقصة النيوزيلندية بالبترا جابت 55 ألف.</p>
-    <p>المشكلة إنه بعد هيك ما نزل إشي تقريباً، فمعدل المشاهدات اليومي نزل من 36 ألف بأول أسبوعين لـ 8,752 بآخر أسبوعين.</p>
-    <div class="quote">الجمهور موجود والقصص بتشتغل. اللي ناقص هو الانتظام.</div>
-    <h3>Media Code Academy</h3>
-    <p>الصفحة عندها 3,371 متابع، وبالـ 28 يوم كلهم جابت 44 مشاهدة بس، وخسرت متابعين اثنين. يعني الصفحة واقفة.</p>
-    <h3>الخطة</h3>
-    <ul>
-      <li>جزيل: 3 مقاطع قصيرة بالأسبوع من كل حلقة، مش منشور واحد وخلص.</li>
-      <li>Media Code: يا منرجعها بخطة محتوى واضحة، يا بنوقفها رسمياً وبنركز على الصفحات الحية.</li>
-    </ul>
-  </article>
+<section class="band alt" id="pages"><div class="wrap">
+<h2 class="sec-h">الصفحات الثلاث</h2>
+<p class="sec-s">31 أكتوبر – 27 نوفمبر 2026</p>
+<div class="pages">
+<div class="pc"><h3 class="pch"><img src="aldar-logo.png" alt="" width="36" height="36">الدار الإخباري</h3><div class="big">90.5M</div><div style="font-size:14px;color:var(--mut)">مشاهدة</div>
+<dl><dt>المتابعين</dt><dd>327,468</dd><dt>متابع جديد (صافي)</dt><dd>+30,826</dd><dt>التفاعل</dt><dd>5,617,925</dd><dt>مشاهدات الفيديو</dt><dd>25,972,266</dd><dt>زيارات الصفحة</dt><dd>354,349</dd></dl></div>
+<div class="pc"><h3>جزيل</h3><div class="big">626,661</div><div style="font-size:14px;color:var(--mut)">مشاهدة</div>
+<dl><dt>المتابعين</dt><dd>178,917</dd><dt>متابع جديد (صافي)</dt><dd>+849</dd><dt>التفاعل</dt><dd>26,981</dd><dt>مشاهدات الفيديو</dt><dd>291,949</dd><dt>منشورات</dt><dd>6</dd></dl></div>
+<div class="pc"><h3>Media Code Academy</h3><div class="big">44</div><div style="font-size:14px;color:var(--mut)">مشاهدة</div>
+<dl><dt>المتابعين</dt><dd>3,371</dd><dt>متابع جديد (صافي)</dt><dd>-2</dd><dt>التفاعل</dt><dd>2</dd></dl>
+<p class="note">الصفحة بدون نشاط تقريباً بهاي الفترة.</p></div>
+</div>
+<h3 class="tt">أعلى 10 منشورات على صفحة الدار</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>#</th><th>المنشور</th><th class="n">مشاهدات</th><th class="n">تفاعلات</th><th class="n">تعليقات</th><th class="n">مشاركات</th></tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+<h3 class="tt">منشورات جزيل</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>#</th><th>المنشور</th><th class="n">مشاهدات</th><th class="n">تفاعلات</th><th class="n">تعليقات</th><th class="n">مشاركات</th></tr></thead>
+<tbody id="tj"></tbody>
+</table></div>
+<p class="src">المصدر: Facebook Insights عن طريق Supermetrics.</p>
 </div></section>
-
-<section class="sec" id="pages"><div class="wrap">
-  <h2 class="sh">الصفحات الثلاث</h2>
-  <div class="pages">
-    <div class="glass pc"><h3><img src="aldar-logo.png" alt="" width="34" height="34">الدار الإخباري</h3><div class="big">90.5M</div><div style="font-size:14px;color:var(--mut)">مشاهدة</div>
-      <dl><dt>المتابعين</dt><dd>327,468</dd><dt>متابع جديد (صافي)</dt><dd>+30,826</dd><dt>التفاعل</dt><dd>5,617,925</dd><dt>مشاهدات الفيديو</dt><dd>25,972,266</dd><dt>زيارات الصفحة</dt><dd>354,349</dd></dl></div>
-    <div class="glass pc"><h3>جزيل</h3><div class="big">626,661</div><div style="font-size:14px;color:var(--mut)">مشاهدة</div>
-      <dl><dt>المتابعين</dt><dd>178,917</dd><dt>متابع جديد (صافي)</dt><dd>+849</dd><dt>التفاعل</dt><dd>26,981</dd><dt>مشاهدات الفيديو</dt><dd>291,949</dd><dt>منشورات</dt><dd>6</dd></dl></div>
-    <div class="glass pc"><h3>Media Code Academy</h3><div class="big">44</div><div style="font-size:14px;color:var(--mut)">مشاهدة</div>
-      <dl><dt>المتابعين</dt><dd>3,371</dd><dt>متابع جديد (صافي)</dt><dd>-2</dd><dt>التفاعل</dt><dd>2</dd></dl>
-      <p class="note">الصفحة بدون نشاط تقريباً بهاي الفترة.</p></div>
-  </div>
-  <div class="glass tw"><h3 class="tt">أعلى 10 منشورات على صفحة الدار</h3><table>
-    <thead><tr><th>#</th><th>المنشور</th><th class="n">مشاهدات</th><th class="n">تفاعلات</th><th class="n">تعليقات</th><th class="n">مشاركات</th></tr></thead>
-    <tbody id="tb"></tbody></table></div>
-  <div class="glass tw"><h3 class="tt">منشورات جزيل</h3><table>
-    <thead><tr><th>#</th><th>المنشور</th><th class="n">مشاهدات</th><th class="n">تفاعلات</th><th class="n">تعليقات</th><th class="n">مشاركات</th></tr></thead>
-    <tbody id="tj"></tbody></table></div>
-  <p class="src">المصدر: Facebook Insights عن طريق Supermetrics.</p>
+<section class="band" id="identity"><div class="wrap">
+<a class="idl" href="identity/"><img src="aldar-logo.png" alt="" width="88" height="88"><div><h2 class="sec-h" style="margin:0 0 4px">الهوية البصرية للدار</h2><p style="margin:0;color:var(--mut)">اللوقو، اللون، خط تجوال، قواعد العناوين، وقالب البوست والريلز بصفحة لحالها.</p></div><span class="go">افتح الهوية ←</span></a>
 </div></section>
-
-<section class="sec" id="identity"><div class="wrap">
-  <a class="glass idl" href="identity/">
-    <img src="aldar-logo.png" alt="" width="96" height="96">
-    <div><div class="cat" style="font-size:14px;font-weight:700;color:var(--az)">صفحة منفصلة</div><h2 style="margin:2px 0 6px;font-size:clamp(24px,2.8vw,32px);line-height:1.3">هوية الدار البصرية</h2><p style="margin:0;color:var(--mut)">اللوقو، اللون، خط تجوال، قواعد العناوين، وقالب البوست والريلز. كلهم بصفحة وحدة.</p></div>
-    <span class="cta" style="margin:0">افتح الهوية <i>‹</i></span>
-  </a>
+<section class="band" id="about"><div class="wrap about">
+<div class="av" aria-hidden="true">أ</div>
+<div>
+<h2 style="margin:0 0 8px;font-size:28px;line-height:1.3">عن أمين رجوب</h2>
+<p style="margin:0">مسؤول سوشال ميديا بالدار الإخباري وجزيل. بكتب هون عن اللي بتعلمه كل يوم من الأرقام: شو بيشتغل، شو ما بيشتغل، وكيف بطوّر حالي خطوة خطوة.</p>
+</div>
 </div></section>
-
-<footer><div class="wrap">
-  <a class="logo" href="#home"><span class="b">A</span><span class="t"><b>أمين ميديا</b><small>AMEN MEDIA</small></span></a>
-  <p style="margin:14px 0 0;max-width:60ch">مدونة شخصية عن السوشال ميديا من عمّان، بأرقام حقيقية من صفحات الدار الإخباري وجزيل و Media Code Academy.</p>
-  <div class="links"><a href="#latest">المقالات</a><a href="#pages">الصفحات</a><a href="identity/">الهوية البصرية</a><a href="#about">عن أمين</a></div>
-  <div>© 2026 أمين ميديا. الكاتب: أمين رجوب.</div>
+<footer class="band" style="padding-block:24px"><div class="wrap">
+<span>© 2026 Amen Media</span><span>الأرقام من صفحات الفيسبوك: الدار، جزيل، Media Code Academy</span>
 </div></footer>
-
 <script>
 {
 const DAYS=["31 أكتوبر","1 نوفمبر","2 نوفمبر","3 نوفمبر","4 نوفمبر","5 نوفمبر","6 نوفمبر","7 نوفمبر","8 نوفمبر","9 نوفمبر","10 نوفمبر","11 نوفمبر","12 نوفمبر","13 نوفمبر","14 نوفمبر","15 نوفمبر","16 نوفمبر","17 نوفمبر","18 نوفمبر","19 نوفمبر","20 نوفمبر","21 نوفمبر","22 نوفمبر","23 نوفمبر","24 نوفمبر","25 نوفمبر","26 نوفمبر","27 نوفمبر"];
 const S={
- dar:{v:[2593976,2762755,2869744,3358278,2670534,8489067,5931143,5333017,3428618,4581676,3224198,2937358,2605804,1596681,2412478,7303020,3796575,2277850,2044217,1645709,1795252,1047154,2827294,2992751,3417290,2121392,2365810,2081329],max:9000000,ticks:[0,3e6,6e6,9e6],sub:"أعلى يوم 5 نوفمبر (8.5 مليون)",hi:[5,15]},
- jz:{v:[25858,177707,85047,23929,15039,16730,10057,10217,9478,28813,58211,25608,7640,9787,7982,7778,5688,6284,7077,37107,9831,5831,6464,7495,4766,5106,4955,6176],max:180000,ticks:[0,6e4,12e4,18e4],sub:"قفزة 1 نوفمبر (177 ألف) مع حلقة الأفعى",hi:[1]}
+dar:{v:[2593976,2762755,2869744,3358278,2670534,8489067,5931143,5333017,3428618,4581676,3224198,2937358,2605804,1596681,2412478,7303020,3796575,2277850,2044217,1645709,1795252,1047154,2827294,2992751,3417290,2121392,2365810,2081329],max:9000000,ticks:[0,3e6,6e6,9e6],sub:"أعلى يوم 5 نوفمبر (8.5 مليون)، وأقل يوم 21 نوفمبر (1 مليون)",hi:[5,15]},
+jz:{v:[25858,177707,85047,23929,15039,16730,10057,10217,9478,28813,58211,25608,7640,9787,7982,7778,5688,6284,7077,37107,9831,5831,6464,7495,4766,5106,4955,6176],max:180000,ticks:[0,6e4,12e4,18e4],sub:"قفزة 1 نوفمبر (177 ألف) مع حلقة الأفعى، وبعدها نزول لأقل من 10 آلاف",hi:[1]}
 };
 const fmt=n=>n.toLocaleString('en-US');
 const short=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0)+'M':n>=1e3?Math.round(n/1e3)+'K':'0';
 let cur='dar';
 const s=document.getElementById('s'),fig=document.getElementById('fig'),tip=document.getElementById('tip'),sub=document.getElementById('sub');
-s.style.direction='ltr';
 const draw=()=>{
-  const c=S[cur],W=s.clientWidth,H=s.clientHeight,narrow=W<420;
-  const pl=narrow?6:44,pr=6,pt=10,pb=26,iw=W-pl-pr,ih=H-pt-pb,max=c.max;
-  const bw=iw/DAYS.length,gap=Math.max(2,bw*.24),y=v=>pt+ih-(v/max)*ih;
-  let g='<defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFC9CF" stop-opacity=".45"/></linearGradient></defs>';
-  if(!narrow)c.ticks.forEach(t=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="rgba(255,255,255,.16)"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="#F6D3D7">${short(t)}</text>`});
-  c.v.forEach((v,i)=>{
-    const x=pl+i*bw+gap/2,w=bw-gap,h=Math.max(1,(v/max)*ih),top=pt+ih-h,r=Math.min(4,w/2);
-    g+=`<path d="M${x},${pt+ih}V${top+r}Q${x},${top} ${x+r},${top}H${x+w-r}Q${x+w},${top} ${x+w},${top+r}V${pt+ih}Z" fill="${c.hi.includes(i)?'#fff':'url(#gb)'}" ${c.hi.includes(i)?'':'opacity=".75"'}/>`;
-    g+=`<rect x="${pl+i*bw}" y="${pt}" width="${bw}" height="${ih}" fill="transparent" data-i="${i}"/>`;
-  });
-  (narrow?[0,27]:[0,7,14,21,27]).forEach(i=>{g+=`<text x="${i===0?pl:i===27?W-pr:pl+i*bw+bw/2}" y="${H-7}" text-anchor="${i===0?'start':i===27?'end':'middle'}" font-size="11" fill="#F6D3D7">${DAYS[i]}</text>`});
-  s.innerHTML=g;sub.textContent=c.sub;
+const c=S[cur],W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+const pl=narrow?8:52,pr=8,pt=12,pb=28,iw=W-pl-pr,ih=H-pt-pb,max=c.max;
+const bw=iw/DAYS.length,gap=Math.max(2,bw*.22),y=v=>pt+ih-(v/max)*ih;
+let g='';
+if(!narrow)c.ticks.forEach(t=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${short(t)}</text>`});
+c.v.forEach((v,i)=>{
+const x=pl+i*bw+gap/2,w=bw-gap,h=Math.max(1,(v/max)*ih),top=pt+ih-h,r=Math.min(4,w/2);
+g+=`<path d="M${x},${pt+ih}V${top+r}Q${x},${top} ${x+r},${top}H${x+w-r}Q${x+w},${top} ${x+w},${top+r}V${pt+ih}Z" fill="${c.hi.includes(i)?'var(--red)':'var(--mut)'}"/>`;
+g+=`<rect x="${pl+i*bw}" y="${pt}" width="${bw}" height="${ih}" fill="transparent" data-i="${i}"/>`;
+});
+(narrow?[0,27]:[0,7,14,21,27]).forEach(i=>{g+=`<text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${DAYS[i]}</text>`});
+s.innerHTML=g;sub.textContent=c.sub;
 };
+s.style.direction='ltr';
 const ro=new ResizeObserver(draw);ro.observe(s);
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.k;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));draw()}));
 s.addEventListener('pointermove',e=>{
-  const i=e.target.dataset&&e.target.dataset.i;if(i===undefined){tip.style.opacity=0;return}
-  const r=fig.getBoundingClientRect();
-  tip.textContent=`${DAYS[+i]}: ${fmt(S[cur].v[+i])}`;
-  tip.style.left=Math.min(Math.max(e.clientX-r.left,80),r.width-80)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.style.opacity=1;
+const i=e.target.dataset&&e.target.dataset.i;if(i===undefined){tip.style.opacity=0;return}
+const r=fig.getBoundingClientRect();
+tip.textContent=`${DAYS[+i]}: ${fmt(S[cur].v[+i])} مشاهدة`;
+tip.style.left=Math.min(Math.max(e.clientX-r.left,90),r.width-90)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.style.opacity=1;
 });
 s.addEventListener('pointerleave',()=>tip.style.opacity=0);
-
-const TK=["90.5 مليون مشاهدة على فيسبوك الدار بـ 28 يوم","الفيديو بيجيب 3 أضعاف الصورة","30,826 متابع جديد للدار","أهازيج ميشيغان أكثر منشور انعمله مشاركة: 753","حلقة الأفعى جابت 117 ألف مشاهدة على جزيل"];
-const tk=document.getElementById('tick');const once=TK.map(t=>`<span>${t}</span>`).join('');tk.innerHTML=once+once;
-
-const rows=(el,data,max,grey)=>document.getElementById(el).innerHTML=data.map((p,i)=>`<div class="rw"><span>${p[0]}</span><div class="bar${grey&&grey.includes(i)?' n':''}" style="width:${p[1]/max*100}%"></div><span class="num">${fmt(p[1])}</span></div>`).join('');
+const rows=(el,data,max,grey)=>document.getElementById(el).innerHTML=data.map((p,i)=>`<div class="row"><span>${p[0]}</span><div class="bar${grey&&grey.includes(i)?' n':''}" style="width:${p[1]/max*100}%"></div><span class="num">${fmt(p[1])}</span></div>`).join('');
 rows('types',[["فيديو (279)",32583],["صورة (669)",10299],["ألبوم (44)",7786]],32583,[1,2]);
 rows('shares',[["أهازيج أردنية بميشيغان",753],["الملك يرفّع البطل العنانزة",514],["المهيدات: خدمة العلم",390],["القطاونة: زيادة 50 دينار",373]],753);
-
 const T=[["ابنة الشهيد عاصم برقان عقب صدور الحكم بحق منفذي العملية الإرهابية",2543436,7855,564,65],["البطل النقيب فراس العنانزة بمعنويات عالية ويحيّي الأردنيين",1873036,9610,422,76],["المهيدات: الإعفاء يشمل الابن الوحيد وحالات عدم اللياقة الصحية",1835192,12956,359,178],["مشاهد من موقع الاعتداء على رجلي أمن في عمّان",1651411,6257,520,50],["الشهيد جواد السلايطة قبل وفاته: \"مروح السبت\"",1554621,13473,2631,156],["المهيدات: منع سفر المكلفين بخدمة العلم قبل 45 يوماً وحبس المتخلفين دون عذر مشروع",1396128,13258,530,390],["وصول ابنة الشهيد عاصم برقان إلى محكمة أمن الدولة",1139964,3661,175,26],["قيادة متهورة لحافلة في عمّان",1026440,4479,1135,60],["وصول جثمان الشهيد جواد السلايطة إلى منزل والده في أم الرصاص",1023240,10091,2848,158],["نقاش سياسي يتحول إلى شجار على الهواء مباشرة",964253,1854,346,54]];
 const J=[["نجا من لدغة الأفعى.. لكن شربة ماء أنهت حياته بعد شهر!",117311,723,53,23],["من نيوزيلندا إلى مغارات البتراء.. حكاية أجنبية اختارت حياة البدول",55510,455,26,15],["تفاجأت بوجود حيّة.. فقفزت من ارتفاع 3 أمتار!",13411,78,3,1],["تصريحات جريئة تكشف تفاصيل حياة البدول كما لم نسمعها من قبل!",8361,36,1,0],["ما الذي تخفيه البترا بين صخورها؟ أسرار وحكايات من قلب المدينة الوردية",8334,23,3,1],["كيف بيتحوّل السم الخطير إلى علاج يُستخدم لمواجهة لدغات الأفاعي؟",7555,34,1,0]];
 const tbl=(el,d)=>document.getElementById(el).innerHTML=d.map((t,i)=>`<tr><td>${i+1}</td><td>${t[0]}</td><td class="n">${fmt(t[1])}</td><td class="n">${fmt(t[2])}</td><td class="n">${fmt(t[3])}</td><td class="n">${fmt(t[4])}</td></tr>`).join('');
 tbl('tb',T);tbl('tj',J);
-document.getElementById('mr').innerHTML=T.slice(0,5).map((t,i)=>`<li><b>${i+1}</b><span>${t[0]}<small>${fmt(t[1])} مشاهدة</small></span></li>`).join('');
-
-const secs=['home','latest','pages','about'];const links=[...document.querySelectorAll('nav a')];
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
-secs.forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
 }
 </script>
 </body>
