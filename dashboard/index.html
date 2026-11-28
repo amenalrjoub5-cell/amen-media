@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amen Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0C1828;--bg2:#12233A;--p:rgba(27,53,89,.55);--p2:rgba(18,35,58,.88);--ln:rgba(220,229,240,.10);--ln2:rgba(220,229,240,.24);--ink:#FFFFFF;--mut:#A9BAD0;--or:#1B3559;--am:#2E5A8F;--gr:#DCE5F0;--rd:#FFFFFF}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;color:var(--ink);font:16px/1.6 "Tajawal","Segoe UI",Tahoma,sans-serif;overflow-x:clip;
+background:radial-gradient(900px 600px at 30% -10%,rgba(46,90,143,.45),transparent 65%),radial-gradient(700px 500px at 100% 100%,rgba(27,53,89,.6),transparent 70%),var(--bg);min-height:100vh}
+a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:18px;max-width:1440px;margin:0 auto}
+.rail{position:sticky;top:18px;height:calc(100vh - 36px);background:var(--p2);border:1px solid var(--ln);border-radius:22px;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:8px}
+.rail .mark{width:44px;height:44px;border-radius:14px;background:#fff;color:#1B3559!important;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;direction:ltr;margin-bottom:14px}
+.rail a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--mut)}
+.rail a svg{width:20px;height:20px}
+.rail a:hover,.rail a:focus-visible{color:var(--ink);background:var(--p);outline:none}
+.rail a.on{background:#fff;color:#1B3559}
+.rail .sp{flex:1}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr);padding:12px}.rail{position:static;height:auto;flex-direction:row;justify-content:center;flex-wrap:wrap;padding:8px}.rail .sp{display:none}.rail .mark{margin:0 8px 0 0}}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:10px;background:var(--p2);border:1px solid var(--ln);border-radius:999px;padding:0 16px;height:48px;color:var(--mut)}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;outline:none}
+.kbd{border:1px solid var(--ln2);border-radius:999px;padding:2px 12px;font-size:13px;direction:ltr}
+.chipbtn{width:48px;height:48px;border-radius:50%;background:var(--p2);border:1px solid var(--ln);display:grid;place-items:center;color:var(--mut)}
+.me{display:flex;align-items:center;gap:10px;background:var(--p2);border:1px solid var(--ln);border-radius:999px;padding:5px 5px 5px 16px}
+.me .av{width:38px;height:38px;border-radius:50%;background:#fff;color:#1B3559;display:grid;place-items:center;font-weight:800}
+.me b{display:block;font-size:15px;line-height:1.2}.me small{color:var(--mut);font-size:12px;direction:ltr;display:block;text-align:right}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 340px;grid-template-areas:"bal bal side" "promo types side";gap:18px}
+@media(max-width:1180px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"bal bal" "side side" "promo types"}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"bal" "side" "promo" "types"}}
+.pn{background:var(--p);border:1px solid var(--ln);border-radius:22px;padding:22px;backdrop-filter:blur(10px);position:relative}
+.bal{grid-area:bal}.side{grid-area:side;display:flex;flex-direction:column;gap:16px}.promo{grid-area:promo}.types{grid-area:types}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hd h1,.hd h2{margin:0;font-weight:700;font-size:18px;line-height:1.3}
+.big{font-size:clamp(32px,4vw,44px);font-weight:800;line-height:1.1;margin-top:6px;direction:ltr;text-align:right;display:flex;align-items:baseline;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.up{color:var(--gr);font-size:15px;font-weight:700;direction:rtl}
+.dn{color:var(--rd);font-size:15px;font-weight:700;direction:rtl}
+.seg{display:flex;gap:4px;background:var(--p2);border:1px solid var(--ln);border-radius:999px;padding:4px}
+.seg button{font:inherit;font-size:14px;font-weight:500;border:0;background:transparent;color:var(--mut);padding:6px 14px;min-height:36px;border-radius:999px;cursor:pointer}
+.seg button[aria-selected=true]{background:#fff;color:#1B3559;font-weight:700}
+.seg button:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+.fig{position:relative;height:300px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#1B3559;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.45;white-space:nowrap;opacity:0;transform:translate(-50%,-120%);transition:opacity .12s;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tip b{display:block;font-size:15px;direction:ltr;text-align:right}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-top:10px}
+.foot b{color:var(--ink)}
+.lg{display:flex;gap:16px;align-items:center}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.side .pn{padding:20px}
+.stack{position:relative;height:250px;margin-top:14px}
+.pcard{position:absolute;inset-inline:0;border-radius:18px;padding:16px 18px;border:1px solid var(--ln2)}
+.pcard.c3{top:0;inset-inline:26px;height:60px;background:rgba(46,90,143,.45);opacity:.8}
+.pcard.c2{top:28px;inset-inline:12px;height:64px;background:rgba(46,90,143,.75)}
+.pcard.c1{top:62px;height:188px;background:linear-gradient(150deg,#2E5A8F,#1B3559 70%);box-shadow:0 18px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:space-between}
+.pcard .row1{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink)}
+.pcard .row1 span:last-child{direction:ltr}
+.pcard .nm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.pcard .nm img{border-radius:50%}
+.pcard small{color:var(--mut);font-size:13px}
+.pcard .v{font-size:32px;font-weight:800;direction:ltr;text-align:right;line-height:1.1}
+.pcard .bot{display:flex;justify-content:space-between;align-items:flex-end}
+.pill{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:16px;font-weight:700;font-size:16px;border:1px solid var(--ln2);background:rgba(255,255,255,.06)}
+.btn.or{background:#fff;border-color:transparent;color:#1B3559}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+.tx{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.tx li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(255,255,255,.04);border:1px solid var(--ln);border-radius:16px;padding:10px 12px}
+.tx .ic{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.07);display:grid;place-items:center;font-weight:800}
+.tx .t{font-weight:700;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tx small{color:var(--mut);font-size:12px}
+.tx .n{color:var(--gr);font-weight:700;direction:ltr;white-space:nowrap;font-size:15px}
+.promo{overflow:hidden;background:radial-gradient(420px 300px at 0% 100%,rgba(220,229,240,.35),transparent 70%),linear-gradient(160deg,#2E5A8F,#1B3559 75%);display:flex;flex-direction:column;justify-content:space-between;min-height:300px}
+.promo h2{font-size:clamp(24px,2.6vw,30px);line-height:1.25;margin:0 0 8px;font-weight:800;max-width:14ch}
+.promo p{margin:0;color:#DCE5F0;max-width:32ch}
+.promo .orb{position:absolute;left:-40px;bottom:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF,#7F9CC4 45%,#1B3559 75%);opacity:.9}
+.promo .orb img{position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.promo .cta{position:relative;z-index:1;align-self:stretch;background:#fff;color:#1B3559;border-radius:16px;min-height:52px;display:grid;place-items:center;font-weight:800;margin-top:24px;margin-inline-end:160px}
+@media(max-width:700px){.promo .cta{margin-inline-end:0}.promo .orb{opacity:.35}}
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;height:230px;margin-top:16px}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.bar .col{width:100%;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,rgba(46,90,143,.8),rgba(27,53,89,.35));position:relative}
+.bar.hi .col{background:linear-gradient(180deg,#fff,rgba(255,255,255,.08))}
+.bar .lab{font-size:13px;font-weight:700;direction:ltr;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.bar.hi .lab{background:#fff;color:#1B3559}
+.bar small{color:var(--mut);font-size:13px}
+.sec{margin-top:28px}
+.sh{font-size:24px;font-weight:800;margin:0 0 14px}
+.arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.arts{grid-template-columns:minmax(0,1fr)}}
+article.pn h3{font-size:22px;line-height:1.35;margin:4px 0 10px}
+article .k{color:var(--gr);font-size:14px;font-weight:700}
+article p,article li{color:#DCE5F0;font-size:16px;line-height:1.75}
+article p{margin:0 0 12px}
+article ul{padding-inline-start:20px;margin:0 0 12px}
+.q{border-inline-start:3px solid #fff;padding:4px 14px;font-weight:700;color:var(--ink);margin:0 0 12px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:right;color:var(--mut);font-weight:500;font-size:13px;padding:10px;border-bottom:1px solid var(--ln2)}
+td{padding:12px 10px;border-bottom:1px solid var(--ln)}
+td.n,th.n{text-align:left;direction:ltr;white-space:nowrap;font-weight:700}
+.pages3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.pages3{grid-template-columns:minmax(0,1fr)}}
+.pages3 dl{display:grid;grid-template-columns:auto auto;gap:6px 12px;margin:12px 0 0;font-size:15px}
+.pages3 dt{color:var(--mut)}.pages3 dd{margin:0;text-align:left;direction:ltr;font-weight:700}
+.src{color:var(--mut);font-size:13px;margin:10px 0 0}
+footer{color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding:18px 4px;border-top:1px solid var(--ln)}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="rail" aria-label="التنقل">
+<span class="mark" aria-hidden="true">A</span>
+<a class="on" href="#top" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10z"/></svg></a>
+<a href="#articles" aria-label="المقالات"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m2 4v2h10V7zm0 4v2h10v-2zm0 4v2h7v-2z"/></svg></a>
+<a href="#pages" aria-label="الصفحات"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></a>
+<a href="#tables" aria-label="الجداول"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 19h16v2H4zm2-2V9h3v8zm5 0V4h3v13zm5 0v-6h3v6z"/></svg></a>
+<a href="https://amenalrjoub5-cell.github.io/amen-media/identity/" aria-label="الهوية البصرية"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.8.7-1.4 1.5-1.4H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3M6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></a>
+<span class="sp"></span>
+<a href="#about" aria-label="عن أمين"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10m0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5"/></svg></a>
+</nav>
+<main id="top">
+<div class="top">
+<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="دوّر على منشور..." aria-label="دوّر على منشور"><span class="kbd">Ctrl + K</span></label>
+<span class="chipbtn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22m7-6V11a7 7 0 0 0-5.5-6.8V3a1.5 1.5 0 0 0-3 0v1.2A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg></span>
+<div class="me"><span class="av">أ</span><div><b>أمين رجوب</b><small>@amen_media</small></div></div>
+</div>
+<div class="grid">
+<section class="pn bal" aria-labelledby="balh">
+<div class="hd">
+<div><h1 id="balh">مشاهدات فيسبوك</h1><div class="big"><span id="tot">90,510,970</span><span class="up" id="delta">زاد 30,826 متابع</span></div></div>
+<div class="seg" role="tablist" aria-label="اختر الصفحة">
+<button role="tab" aria-selected="true" data-k="dar">الدار</button>
+<button role="tab" aria-selected="false" data-k="jz">جزيل</button>
+</div>
+</div>
+<div class="fig" id="fig"><svg id="s" role="img" aria-label="منحنى المشاهدات اليومية من 31 أكتوبر إلى 27 نوفمبر"></svg><div class="tip" id="tip"></div></div>
+<div class="foot"><span>المعدل اليومي <b id="avg">3,232,534</b></span><span class="lg"><span><i style="background:#7F9CC4"></i>المشاهدات اليومية</span><span><i style="background:#fff"></i>أعلى يوم</span></span></div>
+</section>
+<aside class="side">
+<div class="pn" id="pages">
+<div class="hd"><h2>صفحاتي</h2><span class="pill">3 صفحات</span></div>
+<div class="stack">
+<div class="pcard c3"><div class="row1"><span>Media Code Academy</span><span>3,371</span></div></div>
+<div class="pcard c2"><div class="row1"><span>جزيل</span><span>178,917</span></div></div>
+<div class="pcard c1">
+<div class="nm"><img src="../aldar-logo.png" alt="" width="34" height="34">الدار الإخباري</div>
+<div class="bot"><div><small>المتابعين</small><div class="v">327,468</div></div><span class="pill">زيادة 10.4%</span></div>
+</div>
+</div>
+</div>
+<div class="btns"><a class="btn" href="#articles">المقالات</a><a class="btn or" href="https://amenalrjoub5-cell.github.io/amen-media/identity/">الهوية البصرية</a></div>
+<div class="pn">
+<div class="hd"><h2>أعلى المنشورات</h2><a href="#tables" style="font-size:14px;color:var(--mut)">الكل</a></div>
+<ul class="tx" id="tx"></ul>
+</div>
+</aside>
+<section class="pn promo" aria-labelledby="promoh">
+<div style="position:relative;z-index:1"><h2 id="promoh">هوية الدار البصرية</h2><p>لون واحد، خط تجوال، قواعد العناوين، وقالب البوست والريلز.</p></div>
+<div class="orb" aria-hidden="true"><img src="../aldar-logo.png" alt=""></div>
+<a class="cta" href="https://amenalrjoub5-cell.github.io/amen-media/identity/">افتح الهوية</a>
+</section>
+<section class="pn types" aria-labelledby="typh">
+<div class="hd"><div><h2 id="typh">الفيديو ضد الصورة</h2><div class="big" style="font-size:28px">32,583 <span class="up">3 أضعاف الصورة</span></div></div></div>
+<div class="bars">
+<div class="bar"><span class="lab">7,786</span><div class="col" style="height:24%"></div><small>ألبوم (44)</small></div>
+<div class="bar"><span class="lab">10,299</span><div class="col" style="height:32%"></div><small>صورة (669)</small></div>
+<div class="bar hi"><span class="lab">32,583</span><div class="col" style="height:100%"></div><small>فيديو (279)</small></div>
+</div>
+</section>
+</div>
+<section class="sec" id="articles">
+<h2 class="sh">المقالات</h2>
+<div class="arts">
+<article class="pn"><div class="k">أرقام الشهر</div><h3>28 يوم على فيسبوك: 90 مليون مشاهدة و30 ألف متابع جديد</h3>
+<p>من 31 أكتوبر لـ 27 نوفمبر، محتوى صفحة الدار انشاف 90.5 مليون مرة، يعني بالمعدل 3.2 مليون مشاهدة كل يوم. المتابعين زادوا 30,826، من 296,642 لـ 327,468.</p>
+<p>أعلى يومين كانوا 5 نوفمبر (8.5 مليون) يوم استشهاد رجل الأمن بعمّان، و15 نوفمبر (7.3 مليون) يوم حكم قضية كنيسة حمود. بس معدل آخر 14 يوم (2.7 مليون) أقل من أول 14 يوم (3.7 مليون).</p>
+<div class="q">الأحداث الكبيرة بتجيب القفزات، بس الأيام العادية هي اللي بتحدد المعدل.</div></article>
+<article class="pn"><div class="k">تحليل</div><h3>الفيديو بيجيب 3 أضعاف الصورة، وإحنا بننزل صور أكثر</h3>
+<p>من 1000 منشور، 669 كانوا صور و279 فيديو بس. الفيديو العادي بيجيب 32,583 مشاهدة، والصورة العادية 10,299.</p>
+<ul><li>أي خبر فيه مقطع، ينزل فيديو مش صورة.</li><li>الصور تضل للأخبار السريعة اللي ما إلها فيديو.</li><li>الهدف: الفيديو يصير نص المنشورات على الأقل.</li></ul></article>
+<article class="pn"><div class="k">تحليل</div><h3>شو اللي بيخلي الناس تعمل مشاركة؟</h3>
+<p>أكثر 4 منشورات انعملها مشاركة: أهازيج أردنية بميشيغان (753)، الملك يرفّع البطل العنانزة (514)، المهيدات عن خدمة العلم (390)، والقطاونة عن زيادة 50 دينار (373).</p>
+<p>القاسم المشترك: فخر أردني، معلومة بتأثر على حياة الناس، ومصاري بجيبة المواطن. وبجلسات النواب، اللي طار كان فيه صدام: "أجواء مشحونة بين الطراونة والصقور" جاب 410 آلاف.</p>
+<div class="q">بالجلسات، بنقص اللحظة اللي فيها توتر أو رقم بيهم الناس.</div></article>
+<article class="pn"><div class="k">غلطة وتعلمت منها</div><h3>جزيل و Media Code: صفحات بتستنى حدا يحركها</h3>
+<p>جزيل عندها 178,917 متابع، بس نزل عليها 6 منشورات بس بالـ 28 يوم. حلقة الأفعى جابت 117 ألف مشاهدة، وبعدها المعدل اليومي نزل من 36 ألف لـ 8,752.</p>
+<p>Media Code Academy عندها 3,371 متابع، وجابت 44 مشاهدة بس بالفترة كلها.</p>
+<ul><li>جزيل: 3 مقاطع قصيرة بالأسبوع من كل حلقة.</li><li>Media Code: يا خطة محتوى واضحة، يا نوقفها رسمياً.</li></ul></article>
+</div>
+</section>
+<section class="sec" id="tables">
+<h2 class="sh">الصفحات الثلاث</h2>
+<div class="pages3">
+<div class="pn"><h3 style="margin:0;display:flex;align-items:center;gap:10px"><img src="../aldar-logo.png" alt="" width="30" height="30" style="border-radius:50%">الدار الإخباري</h3>
+<dl><dt>المشاهدات</dt><dd>90,510,970</dd><dt>المتابعين</dt><dd>327,468</dd><dt>متابع جديد</dt><dd>+30,826</dd><dt>التفاعل</dt><dd>5,617,925</dd><dt>زيارات الصفحة</dt><dd>354,349</dd></dl></div>
+<div class="pn"><h3 style="margin:0">جزيل</h3>
+<dl><dt>المشاهدات</dt><dd>626,661</dd><dt>المتابعين</dt><dd>178,917</dd><dt>متابع جديد</dt><dd>+849</dd><dt>التفاعل</dt><dd>26,981</dd><dt>منشورات</dt><dd>6</dd></dl></div>
+<div class="pn"><h3 style="margin:0">Media Code Academy</h3>
+<dl><dt>المشاهدات</dt><dd>44</dd><dt>المتابعين</dt><dd>3,371</dd><dt>متابع جديد</dt><dd>-2</dd><dt>التفاعل</dt><dd>2</dd></dl></div>
+</div>
+<div class="pn tw" style="margin-top:18px"><h3 style="margin:0 0 6px">أعلى 10 منشورات على صفحة الدار</h3>
+<table><thead><tr><th>#</th><th>المنشور</th><th class="n">مشاهدات</th><th class="n">تفاعلات</th><th class="n">تعليقات</th><th class="n">مشاركات</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="src" id="empty" hidden>ما في منشور بهالكلمة. جرّب كلمة ثانية.</p>
+</div>
+<p class="src">الفترة: 31 أكتوبر – 27 نوفمبر 2026. المصدر: Facebook Insights.</p>
+</section>
+<footer id="about"><span>أمين رجوب، مسؤول سوشال ميديا بالدار الإخباري وجزيل. بكتب هون عن اللي بتعلمه من الأرقام.</span><span>© 2026 Amen Media</span></footer>
+</main>
+</div>
+<script>
+{
+const DAYS=["31 أكتوبر","1 نوفمبر","2 نوفمبر","3 نوفمبر","4 نوفمبر","5 نوفمبر","6 نوفمبر","7 نوفمبر","8 نوفمبر","9 نوفمبر","10 نوفمبر","11 نوفمبر","12 نوفمبر","13 نوفمبر","14 نوفمبر","15 نوفمبر","16 نوفمبر","17 نوفمبر","18 نوفمبر","19 نوفمبر","20 نوفمبر","21 نوفمبر","22 نوفمبر","23 نوفمبر","24 نوفمبر","25 نوفمبر","26 نوفمبر","27 نوفمبر"];
+const S={
+dar:{v:[2593976,2762755,2869744,3358278,2670534,8489067,5931143,5333017,3428618,4581676,3224198,2937358,2605804,1596681,2412478,7303020,3796575,2277850,2044217,1645709,1795252,1047154,2827294,2992751,3417290,2121392,2365810,2081329],max:9e6,ticks:[3e6,6e6,9e6],tot:"90,510,970",delta:"زاد 30,826 متابع",avg:"3,232,534"},
+jz:{v:[25858,177707,85047,23929,15039,16730,10057,10217,9478,28813,58211,25608,7640,9787,7982,7778,5688,6284,7077,37107,9831,5831,6464,7495,4766,5106,4955,6176],max:18e4,ticks:[6e4,12e4,18e4],tot:"626,661",delta:"زاد 849 متابع",avg:"22,380"}
+};
+const fmt=n=>n.toLocaleString('en-US');
+const short=n=>n>=1e6?(n/1e6)+'M':Math.round(n/1e3)+'K';
+let cur='dar',sel=5;
+const s=document.getElementById('s'),fig=document.getElementById('fig'),tip=document.getElementById('tip');
+const geo=()=>{const W=s.clientWidth,H=s.clientHeight,narrow=W<480,pr=narrow?6:44,pl=6,pt=14,pb=26;return{W,H,narrow,pl,pr,pt,pb,iw:W-pl-pr,ih:H-pt-pb}};
+const pts=g=>S[cur].v.map((v,i)=>[g.pl+i*(g.iw/(DAYS.length-1)),g.pt+g.ih-(v/S[cur].max)*g.ih]);
+const draw=()=>{
+const g=geo(),c=S[cur],P=pts(g);
+let d=`M${P[0][0]},${P[0][1]}`;for(let i=1;i<P.length;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i],mx=(x0+x1)/2;d+=` C${mx},${y0} ${mx},${y1} ${x1},${y1}`}
+let o=`<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE5F0" stop-opacity=".55"/><stop offset="1" stop-color="#2E5A8F" stop-opacity="0"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
+if(!g.narrow)c.ticks.forEach(t=>{const y=g.pt+g.ih-(t/c.max)*g.ih;o+=`<line x1="${g.pl}" x2="${g.W-g.pr}" y1="${y}" y2="${y}" stroke="rgba(220,229,240,.10)"/><text x="${g.W-g.pr+8}" y="${y+4}" font-size="12" fill="#A9BAD0">${short(t)}</text>`});
+o+=`<path d="${d} L${P[P.length-1][0]},${g.pt+g.ih} L${P[0][0]},${g.pt+g.ih}Z" fill="url(#fa)"/><path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="2"/>`;
+const [sx,sy]=P[sel];o+=`<line x1="${sx}" x2="${sx}" y1="${sy}" y2="${g.pt+g.ih}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/><circle cx="${sx}" cy="${sy}" r="10" fill="#fff" opacity=".35" filter="url(#gl)"/><circle cx="${sx}" cy="${sy}" r="5" fill="#fff"/>`;
+(g.narrow?[0,27]:[0,7,14,21,27]).forEach(i=>{o+=`<text x="${i===0?g.pl:i===27?g.W-g.pr:P[i][0]}" y="${g.H-6}" font-size="12" fill="#A9BAD0" text-anchor="${i===0?'start':i===27?'end':'middle'}">${DAYS[i]}</text>`});
+o+=`<rect x="0" y="0" width="${g.W}" height="${g.H}" fill="transparent" id="hit"/>`;
+s.innerHTML=o;
+tip.innerHTML=`${DAYS[sel]}<b>${fmt(c.v[sel])}</b>`;tip.style.left=Math.min(Math.max(sx,70),g.W-70)+'px';tip.style.top=sy+'px';tip.style.opacity=1;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+s.addEventListener('pointermove',e=>{const g=geo(),r=s.getBoundingClientRect(),x=e.clientX-r.left;const i=Math.round((x-g.pl)/(g.iw/(DAYS.length-1)));if(i>=0&&i<DAYS.length&&i!==sel){sel=i;draw()}});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.k;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-selected',x===b));const c=S[cur];sel=c.v.indexOf(Math.max(...c.v));document.getElementById('tot').textContent=c.tot;document.getElementById('delta').textContent=c.delta;document.getElementById('avg').textContent=c.avg;draw()}));
+const T=[["ابنة الشهيد عاصم برقان عقب صدور الحكم بحق منفذي العملية الإرهابية",2543436,7855,564,65],["البطل النقيب فراس العنانزة بمعنويات عالية ويحيّي الأردنيين",1873036,9610,422,76],["المهيدات: الإعفاء يشمل الابن الوحيد وحالات عدم اللياقة الصحية",1835192,12956,359,178],["مشاهد من موقع الاعتداء على رجلي أمن في عمّان",1651411,6257,520,50],["الشهيد جواد السلايطة قبل وفاته: \"مروح السبت\"",1554621,13473,2631,156],["المهيدات: منع سفر المكلفين بخدمة العلم قبل 45 يوماً وحبس المتخلفين دون عذر مشروع",1396128,13258,530,390],["وصول ابنة الشهيد عاصم برقان إلى محكمة أمن الدولة",1139964,3661,175,26],["قيادة متهورة لحافلة في عمّان",1026440,4479,1135,60],["وصول جثمان الشهيد جواد السلايطة إلى منزل والده في أم الرصاص",1023240,10091,2848,158],["نقاش سياسي يتحول إلى شجار على الهواء مباشرة",964253,1854,346,54]];
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('tx').innerHTML=T.slice(0,3).map(t=>`<li><span class="ic"><img src="../aldar-logo.png" alt="" width="30" height="30" style="border-radius:50%"></span><span><span class="t">${esc(t[0])}</span><small>${fmt(t[2])} تفاعل</small></span><span class="n">${(t[1]/1e6).toFixed(1)}M</span></li>`).join('');
+const tb=document.getElementById('tb'),empty=document.getElementById('empty');
+const render=q=>{const r=T.map((t,i)=>[t,i]).filter(([t])=>!q||t[0].includes(q));tb.innerHTML=r.map(([t,i])=>`<tr><td>${i+1}</td><td>${esc(t[0])}</td><td class="n">${fmt(t[1])}</td><td class="n">${fmt(t[2])}</td><td class="n">${fmt(t[3])}</td><td class="n">${fmt(t[4])}</td></tr>`).join('');empty.hidden=r.length>0};
+render('');
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{render(q.value.trim());if(q.value.trim())document.getElementById('tables').scrollIntoView({block:'start'})});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();q.focus()}});
+}
+</script>
+</body>
+</html>
